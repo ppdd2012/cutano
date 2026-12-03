@@ -385,7 +385,7 @@ footer .flinks a:hover{color:var(--orange)}
     <div data-reveal>
       <span class="eyebrow" data-i18n="guides_eyebrow">Guides</span>
       <h2 class="sec-title" data-i18n="guides_title">Cutout problems, worked through</h2>
-      <p class="sec-sub" data-i18n="guides_sub">Six standalone guides on the workflows people actually search for — the numbers, the edge cases, and exactly what runs on the device.</p>
+      <p class="sec-sub" data-i18n="guides_sub">Ten standalone guides on the workflows people actually search for — the numbers, the edge cases, and exactly what runs on the device.</p>
     </div>
     <div class="legal-grid">
       <div class="legal-card" data-reveal><h3 data-i18n="g1_t">Cutano vs the built-in iOS cutout</h3><a href="vs-ios-cutout.html" data-i18n="g1_d">Thirteen-row feature comparison</a></div>
@@ -394,6 +394,10 @@ footer .flinks a:hover{color:var(--orange)}
       <div class="legal-card" data-reveal><h3 data-i18n="g4_t">White-background product photos</h3><a href="product-photos.html" data-i18n="g4_d">Listing images without a studio</a></div>
       <div class="legal-card" data-reveal><h3 data-i18n="g5_t">Print-ready sticker cut-outs</h3><a href="sticker-print.html" data-i18n="g5_d">Transparent PNG sized for print</a></div>
       <div class="legal-card" data-reveal><h3 data-i18n="g6_t">Offline background removal</h3><a href="offline-editing.html" data-i18n="g6_d">No connection, no upload</a></div>
+      <div class="legal-card" data-reveal><h3 data-i18n="g7_t">Outlines &amp; stroke styles</h3><a href="stroke-outline.html" data-i18n="g7_d">Add a border around a cut-out</a></div>
+      <div class="legal-card" data-reveal><h3 data-i18n="g8_t">Realistic shadows &amp; reflection</h3><a href="shadow-reflection.html" data-i18n="g8_d">Ground a subject instead of floating it</a></div>
+      <div class="legal-card" data-reveal><h3 data-i18n="g9_t">Batch background removal</h3><a href="batch-background-removal.html" data-i18n="g9_d">A whole set in one queue</a></div>
+      <div class="legal-card" data-reveal><h3 data-i18n="g10_t">Product image sizes by platform</h3><a href="product-sizes.html" data-i18n="g10_d">Amazon, eBay, Instagram, Shopify, Etsy, Pinterest</a></div>
     </div>
   </div>
 </section>
@@ -482,13 +486,17 @@ const I18N = {
     q5:"导出图片有水印吗？", a5:"普通抠图导出两档都不加水印，那里的差别是分辨率与格式：免费档以较低分辨率导出，Pro 解锁原分辨率（最大 8192px）与分层 PSD。少数 AI 生成／合成类功能（如商品展示图）在升级到 Pro 前会带水印。",
     q6:"可以导出多高分辨率？", a6:"Pro 按照片原始分辨率导出，最大 8192px；免费档以较低分辨率导出。格式：所有档位可选透明 PNG 或 JPG，分层 PSD 为 Pro 功能。小图不会被放大——按自身尺寸导出。",
     cta_title:"下一张完美抠图，不用上传任何照片", cta_sub:"App Store 免费下载，30 秒完成第一张抠图。", cta_badge1:"下载于", cta_badge2:"App Store",
-    guides_eyebrow:"指南", guides_title:"把抠图难题一次讲透", guides_sub:"六篇独立教程，覆盖大家真正会去搜的工作流——具体数值、容易翻车的边界情况，以及设备端到底能做什么。目前教程仅提供英文。",
+    guides_eyebrow:"指南", guides_title:"把抠图难题一次讲透", guides_sub:"十篇独立教程，覆盖大家真正会去搜的工作流——具体数值、容易翻车的边界情况，以及设备端到底能做什么。目前教程仅提供英文。",
     g1_t:"Cutano 对比 iOS 自带抠图", g1_d:"十三项逐项对比",
     g2_t:"发丝与细碎边缘抠图", g2_d:"找回被切掉的碎发",
     g3_t:"PNG、JPG、PSD 怎么选", g3_d:"哪种格式保留透明",
     g4_t:"白底商品主图", g4_d:"不用影楼也能出平台图",
     g5_t:"可印刷的贴纸抠图", g5_d:"按印刷尺寸出透明 PNG",
     g6_t:"离线抠图，不上传", g6_d:"没网络也照常用",
+    g7_t:"抠图描边与轮廓样式", g7_d:"给主体加一圈白边",
+    g8_t:"真实阴影与倒影", g8_d:"让主体落地，不再漂浮",
+    g9_t:"批量抠图", g9_d:"一批照片进队列，不用一张张点",
+    g10_t:"各平台商品图尺寸", g10_d:"亚马逊、eBay、Instagram、Shopify、Etsy、Pinterest",
     legal_eyebrow:"法律", legal_title:"法律条款", lg1:"隐私政策", lg2:"用户服务协议", lg_cn1:"中文版", lg_cn2:"中文版", ct_title:"联系我们",
     ft_copy:"© 2026 Cutano · 橙子软件 · 你的照片从不离开你的设备。"
   },
@@ -529,13 +537,17 @@ const I18N = {
     q5:"Is there a watermark?", a5:"Standard cutout exports carry no watermark on either tier — there the difference is resolution and formats (the free tier exports at a reduced resolution; Pro unlocks original resolution up to 8192px and layered PSD). A few AI-generated or composed features, like product showcase images, do show a watermark until you're on Pro.",
     q6:"What resolution can I export at?", a6:"Pro exports at your photo's original resolution, up to 8192px; the free tier exports at a reduced resolution. Formats: transparent PNG or JPG on every tier, layered PSD on Pro. A smaller source is never upscaled — it exports at its own size.",
     cta_title:"Your next perfect cutout — without uploading a single photo", cta_sub:"Free on the App Store. First cutout in 10 seconds.", cta_badge1:"Download on the", cta_badge2:"App Store",
-    guides_eyebrow:"Guides", guides_title:"Cutout problems, worked through", guides_sub:"Six standalone guides on the workflows people actually search for — the numbers, the edge cases, and exactly what runs on the device.",
+    guides_eyebrow:"Guides", guides_title:"Cutout problems, worked through", guides_sub:"Ten standalone guides on the workflows people actually search for — the numbers, the edge cases, and exactly what runs on the device.",
     g1_t:"Cutano vs the built-in iOS cutout", g1_d:"Thirteen-row feature comparison",
     g2_t:"Hair & fine-strand cutout", g2_d:"Recover chopped flyaway edges",
     g3_t:"PNG, JPG or PSD export", g3_d:"Which format keeps transparency",
     g4_t:"White-background product photos", g4_d:"Listing images without a studio",
     g5_t:"Print-ready sticker cut-outs", g5_d:"Transparent PNG sized for print",
     g6_t:"Offline background removal", g6_d:"No connection, no upload",
+    g7_t:"Outlines & stroke styles", g7_d:"Add a border around a cut-out",
+    g8_t:"Realistic shadows & reflection", g8_d:"Ground a subject instead of floating it",
+    g9_t:"Batch background removal", g9_d:"A whole set in one queue",
+    g10_t:"Product image sizes by platform", g10_d:"Amazon, eBay, Instagram, Shopify, Etsy, Pinterest",
     legal_eyebrow:"Legal", legal_title:"Legal", lg1:"Privacy Policy", lg2:"Terms of Service", lg_cn1:"中文", lg_cn2:"中文", ct_title:"Contact",
     ft_copy:"© 2026 Cutano · Your photos never leave your device."
   }

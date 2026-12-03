@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Add a Realistic Shadow to a Cut-Out on iPhone</title>
+<meta name="description" content="Contact, parallel and side shadows for product cut-outs on iPhone: how intensity and softness interact, why a shadow rings the subject instead of falling, and when to skip it.">
+<meta name="author" content="Cutano">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="canonical" href="https://ppdd2012.github.io/cutano/shadow-reflection.html">
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ppdd2012.github.io/cutano/shadow-reflection.html">
+<meta property="og:title" content="How to Add a Realistic Shadow to a Cut-Out on iPhone">
+<meta property="og:description" content="A cut-out floats until something grounds it. Four shadow types, what each one projects, and the softness mistake that turns a shadow into a grey halo.">
+<meta property="og:site_name" content="Cutano">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ppdd2012.github.io/cutano/icon.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Add a Realistic Shadow to a Cut-Out on iPhone">
+<meta name="twitter:description" content="Contact, parallel and side shadows explained — plus ground reflection, and why more blur is usually the wrong answer.">
+<meta name="twitter:image" content="https://ppdd2012.github.io/cutano/icon.jpg">
+<style>
+:root{
+  --bg:#0b0b10; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --tx:#f4f4f6; --tx2:#a7a7b3; --tx3:#737382; --orange:#ff9f45;
+  --grad:linear-gradient(100deg,#ffb35c,#ff6b1a); --r:20px; --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--tx);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,127,26,.35)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82em;font-weight:600;letter-spacing:.08em;color:var(--orange);text-transform:uppercase;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2.sec-title{font-size:clamp(1.6em,3.2vw,2.2em);font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+p.sec-sub{color:var(--tx2);max-width:640px;font-size:1.02em}
+section{padding:76px 0}
+
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:rgba(11,11,16,.6);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.06em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav-links{display:flex;gap:22px;font-size:.92em;color:var(--tx2)}
+.nav-links a:hover{color:var(--tx)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;border-radius:14px;padding:13px 26px;font-size:.98em;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;cursor:pointer;border:0}
+.btn-primary{background:var(--grad);color:#1c1204;box-shadow:0 8px 30px rgba(255,107,26,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,107,26,.5)}
+.btn-ghost{border:1px solid var(--line2);color:var(--tx);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.btn-sm{padding:9px 18px;font-size:.88em;border-radius:11px}
+
+.hero{position:relative;padding:150px 0 44px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-320px;left:50%;transform:translateX(-32%);width:900px;height:640px;background:radial-gradient(ellipse at center,rgba(255,120,40,.22),transparent 62%);pointer-events:none}
+.hero-in{position:relative;max-width:820px}
+.hero h1{font-size:clamp(2.1em,4.6vw,3.3em);line-height:1.14;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.hero .lead{color:var(--tx2);font-size:1.12em;max-width:640px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+.about{display:flex;gap:22px;align-items:flex-start;background:linear-gradient(180deg,rgba(255,140,60,.11),rgba(255,255,255,.04));border:1px solid rgba(255,140,60,.28);border-radius:var(--r);padding:26px 24px}
+.about>img{width:74px;height:74px;border-radius:18px;flex:none}
+.about h3{font-size:1.16em;font-weight:800;margin-bottom:8px}
+.about h3 span{color:var(--orange)}
+.about p{color:var(--tx2);font-size:.94em;margin-bottom:16px;max-width:780px}
+.about-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.cmp-scroll{overflow-x:auto;margin-top:32px}
+table.cmp{width:100%;border-collapse:collapse;font-size:.94em;min-width:560px}
+table.cmp th,table.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp thead th{color:var(--orange);font-size:.76em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line2)}
+table.cmp td.feat{color:var(--tx);font-weight:600;white-space:nowrap}
+table.cmp td.no{color:var(--tx3)}
+table.cmp td.yes{color:var(--orange)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:transform .3s ease,border-color .3s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,140,60,.45)}
+.card h3{font-size:1.08em;font-weight:700;margin-bottom:9px}
+.card p{color:var(--tx2);font-size:.93em}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.pane{border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;background:var(--panel)}
+.pane.ok{border-color:rgba(120,220,150,.28)}
+.pane h3{font-size:1em;margin-bottom:14px;font-weight:700}
+.pane ul{list-style:none;display:grid;gap:10px}
+.pane li{color:var(--tx2);font-size:.93em;padding-left:20px;position:relative}
+.pane li::before{position:absolute;left:0;font-weight:700}
+.pane li.no::before{content:"—";color:var(--tx3)}
+.pane li.yes::before{content:"+";color:var(--orange)}
+
+.steps{margin-top:40px;display:grid;gap:16px;max-width:820px}
+.step{display:flex;gap:18px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.step b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#1c1204;display:flex;align-items:center;justify-content:center;font-size:.92em}
+.step div{color:var(--tx2);font-size:.94em}
+.step div strong{color:var(--tx);display:block;margin-bottom:3px;font-size:1em}
+
+.faq-list{margin-top:40px;display:grid;gap:12px;max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .3s}
+details[open]{border-color:rgba(255,140,60,.4)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3em;color:var(--orange);font-weight:400;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{margin-top:12px;color:var(--tx2);font-size:.93em}
+
+.cta-final{text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(255,120,40,.16),transparent);border-radius:28px;border:1px solid var(--line);padding:64px 28px}
+.cta-final h2{font-size:clamp(1.7em,3.4vw,2.3em);font-weight:800;margin-bottom:14px}
+.cta-final p{color:var(--tx2);margin-bottom:30px;font-size:1.02em}
+
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.more-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);transition:border-color .3s,transform .3s}
+.more-card:hover{border-color:rgba(255,140,60,.45);transform:translateY(-3px)}
+.more-card b{display:block;font-size:.98em;margin-bottom:6px}
+.more-card span{color:var(--tx2);font-size:.86em}
+
+footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--tx3);font-size:.86em;text-align:center}
+footer .flinks{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:14px}
+footer .flinks a:hover{color:var(--orange)}
+
+@media (max-width:960px){
+  .nav-links{display:none}
+  .grid3,.more-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  section{padding:56px 0}
+  .hero{padding:126px 0 36px}
+  .grid3,.more-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .about{flex-direction:column;gap:16px;padding:22px 20px}
+  .about>img{width:62px;height:62px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <div class="nav-links">
+      <a href="#why">Why it floats</a>
+      <a href="#types">Four shadow types</a>
+      <a href="#reflection">Ground reflection</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Get the App</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Shadows &amp; reflections</span>
+    <h1>A cut-out with no shadow is an object <span class="grad-text">hovering above the picture.</span></h1>
+    <p class="lead">Lighting is the half of compositing nobody mentions. Remove a product from its background and you also remove the evidence of where its light came from and where it met the floor — so the eye reads "pasted", however clean the edge is. A shadow puts that evidence back. This page covers the four shadow types, what each one actually projects, and the softness mistake that makes a shadow look fake rather than fixed.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
+      <a class="btn btn-ghost" href="#types">Compare the four types ↓</a>
+    </div>
+  </div>
+</header>
+
+<section id="about-cutano" style="padding:0 0 24px">
+  <div class="wrap">
+    <div class="about" data-reveal>
+      <img src="icon.svg" alt="Cutano app icon">
+      <div>
+        <h3>About <span>Cutano — AI Cutout</span></h3>
+        <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, canvas sizing and export to transparent PNG, JPG or layered PSD. Free to download — shadows and reflections are open on every tier; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
+        <div class="about-actions">
+          <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="btn btn-ghost btn-sm" href="index.html">All features</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:56px">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">The perception problem</span>
+      <h2 class="sec-title">What a shadow is doing — it isn't decoration</h2>
+      <p class="sec-sub">A shadow answers three questions the viewer never consciously asks: how heavy is this object, how far is it from the surface, and where is the light coming from. Get any one of those wrong and the composite looks synthetic even though you can't say why.</p>
+    </div>
+    <div class="grid3">
+      <div class="card" data-reveal><h3>Distance, not darkness</h3><p>The tell that something is floating isn't a missing shadow, it's a shadow with the wrong relationship to the contact point. An object resting on a surface has almost black, tight shadow right where it touches, and the shadow loosens as the object rises away from the floor.</p></div>
+      <div class="card" data-reveal><h3>Direction has to be consistent</h3><p>Every object in one frame must cast the same way. Mixed shadow directions are the fastest way to make a composite of good cut-outs look like a collage — which matters most when you place several products on one canvas.</p></div>
+      <div class="card" data-reveal><h3>Blur is a function of height</h3><p>More blur means further from the surface, not softer light. Cranking blur on an object that should be sitting flat is the single most common way a self-made product image looks amateur, because it reads as an object an inch above the table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">The four types</span>
+      <h2 class="sec-title">Parallel, contact, side and custom — what each one projects</h2>
+      <p class="sec-sub">These are not four blur presets on the same shape. Each one re-forms the silhouette differently, because a real shadow's shape depends on the light's height and angle, not just its softness.</p>
+    </div>
+    <div class="cmp-scroll" data-reveal>
+      <table class="cmp">
+        <thead><tr><th>Type</th><th>What it does to the silhouette</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td class="feat">Contact</td><td>Mirrors the shape down at its foot line and squashes it vertically, with the blur pulled tight</td><td class="yes">Objects sitting on a surface — bottles, jars, boxes, shoes. The default for most single-product shots</td></tr>
+          <tr><td class="feat">Parallel</td><td>Keeps the shape as-is and slides it down and to the right at 45°, blur tightened so the upper-left doesn't bleed</td><td class="yes">Flat-lay and top-down work, hard light, and anything where you want a defined cast rather than a soft pool</td></tr>
+          <tr><td class="feat">Side</td><td>Squashes the shape and stretches it sideways in proportion to its height</td><td class="yes">Low, raking light — tall products thrown long across the surface, the "afternoon sun" look</td></tr>
+          <tr><td class="feat">Custom</td><td>Offset and blur both track the softness control, so direction survives even at heavy blur</td><td class="yes">When a preset is close but the light in your photo doesn't match it; also the only type that opens intensity, softness and colour together</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div class="pane ok" data-reveal>
+        <h3>Choosing between them</h3>
+        <ul><li class="yes">Start with Contact for anything standing on a table — it's the one people are comparing you against when they say a listing photo "looks professional"</li>
+          <li class="yes">Use Parallel when the whole frame is shot from above, because a top-down photo has no floor to mirror into</li>
+          <li class="yes">Use Side when you want drama or to fill negative space to one side of the product</li>
+          <li class="yes">Move to Custom only once a preset is directionally right but the strength is wrong</li></ul>
+      </div>
+      <div class="pane" data-reveal>
+        <h3>The failure mode, and why it happens</h3>
+        <ul><li class="no">Shadow ringing all the way around the subject — it looks like a dirty halo, not a cast shadow</li>
+          <li class="no">That is a geometry problem: if the shadow is pushed less far from the shape than its own blur spreads, the blur reaches all the way back around the outline</li>
+          <li class="yes">The fix is directional, not weaker blur — the offset has to outpace the blur radius, which is why the presets keep the two coupled instead of letting you set them apart</li>
+          <li class="no">If you want a soft shadow, soften it and let the offset grow with it; don't hold the shadow tight to the edge and just add blur</li></ul>
+      </div>
+    </div>
+    <p class="sec-sub" data-reveal style="margin-top:28px;max-width:none">Intensity and colour are the last 10%: pure black at full strength almost never occurs in real photos, because a shadow is the absence of light plus the colour of everything bouncing back into it. A dark grey, or a desaturated tint of your surface colour, at moderate intensity reads as photographed; black reads as drawn.</p>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">Ground reflection</span>
+      <h2 class="sec-title">A reflection is a promise about the surface</h2>
+      <p class="sec-sub">The floor reflection flips the subject below it and fades it out, which looks like glossy tile, acrylic or glass. That's exactly the claim — and it's a claim. A reflective surface is a specific shooting decision, so this control is much narrower than the shadow one.</p>
+    </div>
+    <div class="split">
+      <div class="pane ok" data-reveal>
+        <h3>Where it earns its keep</h3>
+        <ul><li class="yes">Cosmetics, fragrance, spirits, jewellery and watches — categories where a glossy surface is the expected visual language</li>
+          <li class="yes">Dark or high-contrast backgrounds, where a reflection fills empty space below the product and steadies the composition</li>
+          <li class="yes">Hero banners and ads, where the image is being looked at rather than read for detail</li>
+          <li class="yes">Anything upright and solid with a clean flat base to mirror from</li></ul>
+      </div>
+      <div class="pane" data-reveal>
+        <h3>Where it costs you</h3>
+          <ul><li class="no">Marketplaces with a plain-white main-image rule — a reflection is extra content outside the product and can fail that requirement</li>
+          <li class="no">Clothing on a person, food, plants and anything soft: these don't mirror convincingly on any surface</li>
+          <li class="no">Print and die-cut files — a faded grey mirror image is unprintable content the shop can't remove cleanly</li>
+          <li class="no">Long reflections at high strength, which are the version that most obviously says "software did this"</li></ul>
+      </div>
+    </div>
+    <p class="sec-sub" data-reveal style="margin-top:24px;max-width:none">Keep the reflection low — a suggestion of one, fading fast. The point of restraint here is that the eye reads a full-length mirror image as a special effect, but a short, faint one as a floor.</p>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">Export decisions</span>
+      <h2 class="sec-title">A shadow is pixels too — which changes what your file means</h2>
+      <p class="sec-sub">Once you add a shadow or reflection, the transparent area of your export is no longer empty. It contains semi-transparent grey, and every downstream tool will treat that as content.</p>
+    </div>
+    <div class="grid3">
+      <div class="card" data-reveal><h3>Composite onto the background, then export</h3><p>If the shadow belongs in the image, put the subject on its final background colour or photo first and export that flattened result. This is the version for listings, ads and mockups — the shadow has something to fall on, which is the only situation where it makes sense.</p></div>
+      <div class="card" data-reveal><h3>A transparent PNG carries the shadow with it</h3><p>Perfect when the file goes into a design tool and someone else chooses the background — they get the whole composite and can move it. Wrong when the file goes to a printer or a cutter, because the grey wash is now part of your artwork.</p></div>
+      <div class="card" data-reveal><h3>Two exports, not one</h3><p>The practical habit: save a clean cut-out with no shadow and no reflection, then a presented version with them. The first is your asset; the second is your answer. Turning the features back off costs nothing, since none of it is baked into the cut-out.</p></div>
+    </div>
+    <p class="sec-sub" data-reveal style="margin-top:32px;max-width:none">On file size, nothing here is a reason to hold back: a shadow is generated inside the same image, so it doesn't add a layer to a PNG or a second file to send. Pro's layered PSD keeps the subject and its background stack separately editable if a designer needs to move the product without touching the shadow — in which case re-generating the shadow on their side is usually the cleaner path.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">Questions this raises</h2>
+    </div>
+    <div class="faq-list">
+      <details data-reveal><summary>Which shadow should I use for an Amazon or Shopify product image?</summary><div class="a">None, for the plain-white main image — a shadow on the main slot is extra content outside the product, and most strict marketplace rules want the product alone on white. Where a shadow is welcome is the secondary gallery and any marketing image. A contact shadow at low intensity, composited onto the background before export, is the version that survives that check.</div></details>
+      <details data-reveal><summary>Why does my shadow look like a grey smudge all the way around?</summary><div class="a">Because the blur is out-spreading the offset. A cast shadow has to be moved away from the shape at least as far as its own blur can reach; otherwise the blurred copy wraps back around the outline. Use one of the directional presets rather than pushing blur up on its own, and let softness and offset move together.</div></details>
+      <details data-reveal><summary>Does the shadow follow hair and other soft edges?</summary><div class="a">It follows the same alpha as the subject, so yes — and that's usually what you don't want. A mirrored silhouette of individual flyaway hairs produces a fuzzy grey cage. Tighten the edge first, or use Contact, whose vertical squash pulls the shape together at the base instead of tracing every strand outward.</div></details>
+      <details data-reveal><summary>Can I use a shadow and a stroke at the same time?</summary><div class="a">You can, and it's rarely right. A stroke separates a subject from a busy background; a shadow grounds a subject on a surface. Those are two different physical stories, and telling both at once tends to read as clip-art. Pick the one that matches what the image is for — border for stickers and badges, shadow for products and mockups.</div></details>
+      <details data-reveal><summary>Is this the same as photographing with a light box?</summary><div class="a">No, and it's honest to say so. A real shadow carries the light, surface texture and colour of an actual scene, which no generator reproduces perfectly. What this solves is the far more common situation: you have one decent photo of a product on a tablecloth and you need it on white, and "no shadow at all" looks worse than an approximation that's physically consistent.</div></details>
+      <details data-reveal><summary>Does adding a shadow slow the export down?</summary><div class="a">It's generated on the fly as part of compositing, so it costs a fraction of a second rather than a model run. The step that takes real time is the segmentation itself, and that's already finished by the time you're choosing a shadow.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="cta-final" data-reveal>
+      <h2>Ground the subject, then export the version you need</h2>
+      <p>Free on the App Store. Contact, parallel and side shadows, ground reflection, edge refinement brushes with undo, and transparent PNG, JPG or layered PSD export — every step computed on your iPhone, with nothing uploaded.</p>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Cutano</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">More</span>
+      <h2 class="sec-title" style="font-size:clamp(1.4em,2.6vw,1.8em)">Related guides</h2>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="product-photos.html" data-reveal><b>White-background product photos</b><span>The listing workflow a shadow usually belongs to.</span></a>
+      <a class="more-card" href="product-sizes.html" data-reveal><b>Product image sizes by platform</b><span>Amazon, eBay, Instagram, Shopify, Etsy and Pinterest canvases.</span></a>
+      <a class="more-card" href="stroke-outline.html" data-reveal><b>Outlines &amp; stroke styles</b><span>The alternative to grounding a subject: framing it.</span></a>
+      <a class="more-card" href="sticker-print.html" data-reveal><b>Print-ready sticker cut-outs</b><span>Why shadows must be off for anything die-cut.</span></a>
+      <a class="more-card" href="export-formats.html" data-reveal><b>Export formats &amp; resolution</b><span>What carries transparency, and what fills it.</span></a>
+      <a class="more-card" href="index.html" data-reveal><b>Cutano overview</b><span>The full feature set, privacy model and tech behind it.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="index.html">Cutano home</a>
+      <a href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Get the App</a>
+      <a href="privacy_en.html">Privacy Policy</a>
+      <a href="service_en.html">Terms of Service</a>
+    </div>
+    <p>© 2026 Cutano · Your photos never leave your device.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How to Add a Realistic Shadow to a Cut-Out on iPhone",
+  "url": "https://ppdd2012.github.io/cutano/shadow-reflection.html",
+  "description": "How cast shadows and ground reflections work on product cut-outs in Cutano: the difference between contact, parallel, side and custom shadows, why blur must never outpace offset, when a reflection is the wrong claim, and how shadowed files behave on export.",
+  "inLanguage": "en",
+  "isPartOf": {"@type": "WebSite", "name": "Cutano", "url": "https://ppdd2012.github.io/cutano/"},
+  "about": {"@type": "SoftwareApplication", "name": "Cutano", "operatingSystem": "iOS 17.0 or later", "applicationCategory": "MultimediaApplication"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Cutano", "item": "https://ppdd2012.github.io/cutano/"},
+    {"@type": "ListItem", "position": 2, "name": "How to Add a Realistic Shadow", "item": "https://ppdd2012.github.io/cutano/shadow-reflection.html"}
+  ]
+}
+</script>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

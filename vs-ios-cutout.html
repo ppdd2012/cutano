@@ -70,6 +70,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:saturate(1.6
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
 
 .cmp-scroll{overflow-x:auto;margin-top:32px}
+.about{display:flex;gap:22px;align-items:flex-start;background:linear-gradient(180deg,rgba(255,140,60,.11),rgba(255,255,255,.04));border:1px solid rgba(255,140,60,.28);border-radius:var(--r);padding:26px 24px}
+.about>img{width:74px;height:74px;border-radius:18px;flex:none}
+.about h3{font-size:1.16em;font-weight:800;margin-bottom:8px}
+.about h3 span{color:var(--orange)}
+.about p{color:var(--tx2);font-size:.94em;margin-bottom:16px;max-width:780px}
+.about-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+
 table.cmp{width:100%;border-collapse:collapse;font-size:.94em;min-width:560px}
 table.cmp th,table.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 table.cmp thead th{color:var(--orange);font-size:.76em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line2)}
@@ -125,6 +133,8 @@ footer .flinks a:hover{color:var(--orange)}
   .hero{padding:126px 0 60px}
   .grid3,.more-grid{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
+  .about{flex-direction:column;gap:16px;padding:22px 20px}
+  .about>img{width:62px;height:62px}
 }
 </style>
 </head>
@@ -156,6 +166,22 @@ footer .flinks a:hover{color:var(--orange)}
     </div>
   </div>
 </header>
+
+<section id="about-cutano" style="padding:0 0 24px">
+  <div class="wrap">
+    <div class="about" data-reveal>
+      <img src="icon.svg" alt="Cutano app icon">
+      <div>
+        <h3>About <span>Cutano — AI Cutout</span></h3>
+        <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
+        <div class="about-actions">
+          <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="btn btn-ghost btn-sm" href="index.html">All features</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="what-ios-does">
   <div class="wrap">
@@ -285,7 +311,9 @@ footer .flinks a:hover{color:var(--orange)}
       <a class="more-card" href="product-photos.html" data-reveal><b>Marketplace product photos</b><span>Pure-white backgrounds and the image sizes listings ask for.</span></a>
       <a class="more-card" href="offline-editing.html" data-reveal><b>Working fully offline</b><span>What still works with no signal, and what genuinely doesn't.</span></a>
       <a class="more-card" href="sticker-print.html" data-reveal><b>Print-ready sticker cut-outs</b><span>Alpha PNGs, DPI maths, and where you'll need to trace to vector.</span></a>
-      <a class="more-card" href="index.html" data-reveal><b>Cutano overview</b><span>The full feature set, privacy model and tech behind it.</span></a>
+            <a class="more-card" href="stroke-outline.html" data-reveal><b>Outlines &amp; stroke styles</b><span>Seven border styles, and why one of them is the sticker look.</span></a>
+      <a class="more-card" href="product-sizes.html" data-reveal><b>Product image sizes by platform</b><span>Square, 3:4, 9:16 and 2:3 canvases built on iPhone.</span></a>
+<a class="more-card" href="index.html" data-reveal><b>Cutano overview</b><span>The full feature set, privacy model and tech behind it.</span></a>
     </div>
   </div>
 </section>
