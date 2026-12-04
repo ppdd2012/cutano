@@ -148,7 +148,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#three">Three requirements</a>
       <a href="#presets">The presets</a>
@@ -164,8 +164,8 @@ footer .flinks a:hover{color:var(--orange)}
 <header class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">Product image sizes</span>
-    <h1>One photo, six rectangles. <span class="grad-text">The work is the framing, not the cropping.</span></h1>
-    <p class="lead">Every marketplace and social channel wants a different shape, and each of them states it in a different unit — pixels for one, aspect ratio for another, "square" for a third. This page untangles the three separate requirements people mix together, then walks through building each canvas on an iPhone from a single shot.</p>
+    <h1>Product image sizes: one photo, six rectangles — <span class="grad-text">the work is the framing, not the cropping.</span></h1>
+    <p class="lead">Every marketplace and social channel wants a different shape, and each of them states it in a different unit — pixels for one, aspect ratio for another, "square" for a third. This page untangles the three separate requirements people mix together, then walks through building each canvas on an iPhone from a single shot, once the product is cut out.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#presets">Jump to the size table ↓</a>
@@ -176,7 +176,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, a plain or coloured background, platform-size canvases and export — plus stroke outlines, AI shadow and reflection, and layered PSD output. Free to download; <strong>saving product showcase images requires Pro</strong>, which also brings original-resolution export up to 8192px, batch processing and the HD model.</p>
@@ -366,6 +366,62 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the Amazon preset 800×800 when Amazon asks for more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the preset defines the shape and a working canvas, not the final delivery size. Marketplace image specs change and vary by category, so treat 800×800 as a square starting point and confirm the current requirement in your own seller portal. If you need more pixels, export the same composition at original resolution on Pro rather than enlarging an 800 px file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use one photo for both the square and the tall version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — that's the point of separating extraction from canvas. Cut the product out once, then place the same isolated subject into a 1:1 for the marketplace and a 3:4 or 9:16 for social. The catch is real: the tall canvas needs more room around the subject, so a photo framed tight will run out of product and gain background colour, not background."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 3:4 better than 1:1 for Instagram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the feed, generally yes — 4:5 and 3:4 occupy more vertical space in a scrolling feed than a square does, and the grid crops consistently either way. For a story or a Reel cover, the 9:16 shape is the one that fits without black bars. Match the canvas to the slot, not to the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should product images be PNG or JPEG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG for the final listing image on a white field — it's smaller and there's no transparency to preserve. PNG when the file still needs to be transparent because a designer or a storefront theme will place it themselves. Layered PSD when someone downstream needs to move the subject without re-cutting it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the app add a shadow automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shadow and ground reflection are separate controls you switch on, not something applied without asking — which matters here, because strict marketplace main images often want the product alone with no shadow at all. Turn them on for the marketing shot, leave them off for the compliant listing image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my product photos get uploaded anywhere to build these?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The cut-out and the canvas composition both happen on the device, so it works on a plane, in a warehouse, or anywhere the connection is unreliable — and nothing about your catalogue sits on someone else's server."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

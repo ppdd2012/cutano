@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Add an Outline Around a Cut-Out on iPhone</title>
-<meta name="description" content="Eight stroke styles for a cut-out on iPhone — regular, sticker, solid, dashed, double, glow, texture — plus what width, gap and colour actually do. Non-destructive, same result on export.">
+<meta name="description" content="Add an outline around a cut-out on iPhone: eight stroke styles, plus how width, gap and colour change the result. Non-destructive, identical on export.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/stroke-outline.html">
@@ -147,7 +147,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#styles">The 7 styles</a>
       <a href="#controls">Width &amp; gap</a>
@@ -164,7 +164,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap hero-in">
     <span class="eyebrow">Outlines &amp; strokes</span>
     <h1>An outline is what makes a cut-out look <span class="grad-text">deliberate instead of extracted.</span></h1>
-    <p class="lead">A subject on pure transparency looks like a file. Give it a border and it looks like a design decision — a sticker, a badge, a thumbnail that survives a busy background. This page goes through every stroke style in the app, what the width and gap sliders actually change, and why a border on hair behaves differently to a border on a mug.</p>
+    <p class="lead">A subject you've cut out and left on pure transparency looks like a file. Give it a border and it looks like a design decision — a sticker, a badge, a thumbnail that survives a busy background. This page goes through every stroke style in the app, what the width and gap sliders actually change, and why a border on hair behaves differently to a border on a mug.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#styles">See the 7 styles ↓</a>
@@ -175,7 +175,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, canvas sizing and export to transparent PNG, JPG or layered PSD. Free to download — strokes and edge editing are open on every tier; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -358,6 +358,62 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need Pro to use strokes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Stroke styles, width, gap and colour are part of the editor on every tier, and turning them off returns the original pixels exactly. What Pro changes is the file you end up with — original-resolution export up to 8192px instead of a reduced long side, layered PSD, and batch processing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why doesn't the gap slider change anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the style you picked anchors the band to the subject. Gap only applies to Solid, Dashed and Double, which are drawn as separate rings. On Regular, Sticker, Glow and Texture, switch to one of those three if you want clear space between subject and border."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a white border that follows every hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in a way that looks good, and this is worth understanding rather than fighting. A border that traces each strand becomes a cage of thin white lines. That's why the Sticker style rounds the silhouette first — a die-cut has a minimum bend radius in real life too, and a machine can't cut a hair-thin white sliver. Use Sticker for the plate, or tighten the edge and use Regular if you want the border to hug closely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the border be exactly the same thickness when I export big?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visually, yes — width scales with the image's own size rather than being a fixed pixel value, so a border that looks right in the preview keeps the same proportion at full resolution. That's the reason the export doesn't come out with a hairline rim you didn't approve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the stroke survive a transparent PNG export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The band is composited as part of the image with its own alpha, so a transparent PNG carries subject and border together and drops whatever is behind them. If you export JPG instead, the transparent area is filled with a background colour, which is usually what you want on a listing and not what you want for print."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I stroke one object and not the other?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the stroke belongs to the layer, not to the canvas. On a multi-subject layout you can glow the hero product and leave the props unframed, which is normally the right call: a border on everything is a border on nothing."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

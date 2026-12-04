@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Add a Realistic Shadow to a Cut-Out on iPhone</title>
-<meta name="description" content="Contact, parallel and side shadows for product cut-outs on iPhone: how intensity and softness interact, why a shadow rings the subject instead of falling, and when to skip it.">
+<meta name="description" content="Add realistic shadows and reflections to cut-outs on iPhone: contact, parallel and side shadows, blur control, and when a reflection sells the surface.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/shadow-reflection.html">
@@ -147,7 +147,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#why">Why it floats</a>
       <a href="#types">Four shadow types</a>
@@ -175,7 +175,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, canvas sizing and export to transparent PNG, JPG or layered PSD. Free to download — shadows and reflections are open on every tier; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -366,6 +366,62 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which shadow should I use for an Amazon or Shopify product image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "None, for the plain-white main image — a shadow on the main slot is extra content outside the product, and most strict marketplace rules want the product alone on white. Where a shadow is welcome is the secondary gallery and any marketing image. A contact shadow at low intensity, composited onto the background before export, is the version that survives that check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my shadow look like a grey smudge all the way around?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the blur is out-spreading the offset. A cast shadow has to be moved away from the shape at least as far as its own blur can reach; otherwise the blurred copy wraps back around the outline. Use one of the directional presets rather than pushing blur up on its own, and let softness and offset move together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the shadow follow hair and other soft edges?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It follows the same alpha as the subject, so yes — and that's usually what you don't want. A mirrored silhouette of individual flyaway hairs produces a fuzzy grey cage. Tighten the edge first, or use Contact, whose vertical squash pulls the shape together at the base instead of tracing every strand outward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a shadow and a stroke at the same time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can, and it's rarely right. A stroke separates a subject from a busy background; a shadow grounds a subject on a surface. Those are two different physical stories, and telling both at once tends to read as clip-art. Pick the one that matches what the image is for — border for stickers and badges, shadow for products and mockups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as photographing with a light box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and it's honest to say so. A real shadow carries the light, surface texture and colour of an actual scene, which no generator reproduces perfectly. What this solves is the far more common situation: you have one decent photo of a product on a tablecloth and you need it on white, and \"no shadow at all\" looks worse than an approximation that's physically consistent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does adding a shadow slow the export down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's generated on the fly as part of compositing, so it costs a fraction of a second rather than a model run. The step that takes real time is the segmentation itself, and that's already finished by the time you're choosing a shadow."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

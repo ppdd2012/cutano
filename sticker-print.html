@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Print-Ready Sticker Cut-Outs from Any Photo</title>
-<meta name="description" content="Turn any photo into a transparent PNG cut-out sized for print, at original resolution up to 8192px on Pro. Honest note: it's raster output, not a vector SVG path.">
+<meta name="description" content="Turn any photo into a print-ready transparent PNG cut-out at original resolution up to 8192px — with an honest note on raster output vs vector paths.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/sticker-print.html">
@@ -142,7 +142,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#what-print-needs">What print needs</a>
       <a href="#raster-vs-vector">Raster vs vector</a>
@@ -159,7 +159,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap hero-in">
     <span class="eyebrow">Print-ready sticker cut-outs</span>
     <h1>A sticker needs real transparency. <span class="grad-text">Here's what that file is — and what it isn't.</span></h1>
-    <p class="lead">Turning a photo into something a print shop or a cutting service can use comes down to two things a screen preview hides from you: alpha where the background used to be, and enough pixels to survive the printed size. This page covers both, and states plainly where a PNG cut-out stops being the whole job.</p>
+    <p class="lead">Cutting a photo out and turning it into something a print shop or a cutting service can use comes down to two things a screen preview hides from you: alpha where the background used to be, and enough pixels to survive the printed size. This page covers both, and states plainly where a PNG cut-out stops being the whole job.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#raster-vs-vector">Read the honest part first ↓</a>
@@ -170,7 +170,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -377,7 +377,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap">
     <div class="cta-final" data-reveal>
       <h2>Get the alpha edge right, then let the print shop do the rest</h2>
-      <p>Free on the App Store. Contraction and feathering, brushes with undo, batch, and transparent PNG / JPG export — with layered PSD and original resolution up to 8192px on Pro — all on your device.</p>
+      <p>Free on the App Store. Contraction and feathering, brushes with undo, and transparent PNG / JPG export — with batch export, layered PSD and original resolution up to 8192px on Pro — all on your device.</p>
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Cutano</a>
     </div>
   </div>
@@ -439,6 +439,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use this with a Cricut or a Silhouette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use its output, with one extra step. Import your photo, cut it out, export a transparent PNG, then open that PNG in the cutting software and use its image-tracing feature to generate a cut line. There's no direct integration and nothing here is a supported pairing with any machine — the PNG is simply a clean, high-resolution shape for that software to trace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What file should I actually send the print shop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transparent PNG is the safe default — it carries the alpha and survives the round trip. Send a layered PSD (Pro) if their designer asked to keep the layers editable. Don't send JPG for a die-cut, because JPG has no transparency at all; the \"background\" becomes whatever white you photographed or filled in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many DPI do I really need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Work it backwards from the size. Multiply the printed inches you want by the DPI and that's your pixel requirement: 3 in at 300 DPI is 900 px. 300 DPI is the usual expectation for close-up print, and around 150 DPI is often accepted for large-format work viewed from a distance. If you export at original resolution on Pro (up to 8192px), you have 27 inches of 300-DPI print to spend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there a coloured line around my sticker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always leftover background inside the mask that you couldn't see against the app's preview. Nudge edge contraction to pull the mask inward past the fringe. If instead the outline looks soft and grey, that's over-feathering — semi-transparent pixels print as a wash — so bring feathering back down and re-check on a coloured background."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the app make an SVG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and it's worth saying clearly. Cutano exports raster files — transparent PNG, high-resolution JPG and, on Pro, layered PSD. It doesn't produce SVG or vector paths, and it won't hand you a cutting file. If a vector is what your workflow needs, trace the alpha edge of your PNG in a vector or cutting tool as a separate step."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

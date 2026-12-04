@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Remove Backgrounds from Many Photos at Once on iPhone</title>
-<meta name="description" content="Batch background removal on iPhone: standard versus fast mode, per-item retry, editing a single result, and what a queue of two hundred photos actually does to your device.">
+<meta name="description" content="Batch remove backgrounds on iPhone: standard vs fast mode, per-item retry, editing one result, and what a 200-photo queue really does to your device.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/batch-background-removal.html">
@@ -147,7 +147,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#when">When to batch</a>
       <a href="#modes">Standard vs Fast</a>
@@ -163,8 +163,8 @@ footer .flinks a:hover{color:var(--orange)}
 <header class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">Batch background removal</span>
-    <h1>Ten photos is a task. Two hundred is <span class="grad-text">a different problem entirely.</span></h1>
-    <p class="lead">Doing a catalogue one image at a time isn't slow because the model is slow — it's slow because you're the one pressing the button two hundred times. Batch mode moves the work into a queue so the phone does the repetition and you only look at the results. This page covers the two modes, what each trades away, and honestly where batching is the wrong call.</p>
+    <h1>Batch background removal: ten photos is a task, <span class="grad-text">two hundred a different problem.</span></h1>
+    <p class="lead">Doing a catalogue one image at a time isn't slow because the model is slow — it's slow because you're the one pressing the button two hundred times. Batch mode removes the background from a whole set in one queue, so the phone does the repetition and you only look at the results. This page covers the two modes, what each trades away, and honestly where batching is the wrong call.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Get Cutano</a>
       <a class="btn btn-ghost" href="#modes">Compare the modes ↓</a>
@@ -175,7 +175,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, canvas sizing and export to transparent PNG, JPG or layered PSD. <strong>Batch processing is a Pro feature</strong> — the editor, strokes and shadow tools are available on every tier, and Pro adds batch, original-resolution export up to 8192px and the HD model.</p>
@@ -357,6 +357,70 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is batch free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — batch processing and its export are Pro features, and the app says so when you open it without a subscription. Everything else in the editor works on the free tier, one image at a time, with the export long side capped rather than watermarked. If you're doing a handful of photos a week, manual is fine; batching pays for itself somewhere around the point where you stop counting the images."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Fast mode restricted to portraits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because its speed comes from using a narrower segmentation pass that knows only what a person looks like. Recognising a person is a much easier problem than segmenting arbitrary objects, and that's the whole difference in time. Give it a product and it has no idea what it's looking at — so the app states the constraint up front instead of letting you discover it in the results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change modes partway through a run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it applies to the images that haven't started yet. Already-processed results keep the mode they ran in, which is why a mixed set can be Standard for the first ten and Fast for the rest once you've confirmed the subject really is uniform."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the batched results get the same edge quality as a single image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Same mode, same model, same edge — batching changes how work is scheduled, not how it's computed. What changes is your attention: 200 results reviewed in a list is a much shallower look than one image opened in the editor. Expect to open the ones that matter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many photos can I queue at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no fixed published ceiling, and the honest answer is that it depends on your device's memory and the pixel size of what you picked. Very large selections are better split into sets of a few dozen on an older phone — not because the queue can't hold them, but because a run that dies near the end costs you more review time than two clean runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I batch-apply a white background or a canvas size to everything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Batch is there to strip backgrounds across a set; the styling decisions — background, canvas, stroke, shadow — are made per image in the editor, since they depend on what each product is and where the image is going. For a listing template applied repeatedly, the platform-size presets live in the product showcase flow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does batch work with no internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Nothing is uploaded in any mode, so a plane, a market stall with no signal and a warehouse with one bar of Wi-Fi all behave the same. That's the part a web-based bulk tool can't match — those need to send every photo somewhere first."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

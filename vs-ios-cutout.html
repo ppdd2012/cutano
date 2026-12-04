@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iOS Photo Cutout: Limits of Apple's Built-In Subject Lift</title>
-<meta name="description" content="Long-pressing a subject in the Photos app lifts it in a second — but there's no edge control, no layers, no batch and no PSD export. Here's exactly where the built-in iOS cutout stops.">
+<meta name="description" content="Apple's built-in Photos cutout lifts a subject in a second — but adds no edge control, layers, batch or PSD export. See exactly where the iOS tool stops.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/vs-ios-cutout.html">
@@ -142,7 +142,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#what-ios-does">What iOS does</a>
       <a href="#compare">Side by side</a>
@@ -158,8 +158,8 @@ footer .flinks a:hover{color:var(--orange)}
 <header class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">iOS photo cutout</span>
-    <h1>You can lift the subject. <span class="grad-text">You can't finish the picture.</span></h1>
-    <p class="lead">Long-pressing a photo in the iOS Photos app is genuinely impressive one-shot segmentation — and it's the right tool for a quick paste into a message. It was never built to be an editing workflow. Here's the honest line between the two.</p>
+    <h1>iOS photo cutout: you can lift the subject, <span class="grad-text">but you can't finish the picture.</span></h1>
+    <p class="lead">Long-pressing a photo in the iOS Photos app is genuinely impressive one-shot segmentation — and it's the right tool when you just want to cut a person out of a picture and paste it into a message. It was never built to be an editing workflow. Here's the honest line between the two.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#compare">See the comparison ↓</a>
@@ -170,7 +170,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -293,7 +293,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap">
     <div class="cta-final" data-reveal>
       <h2>When the cutout has to be finished, not just lifted</h2>
-      <p>Free on the App Store. Edge control, layers, batch, and PNG / JPG export — with PSD and original resolution on Pro — all on your device.</p>
+      <p>Free on the App Store. Edge control, layers, AI shadows, and PNG / JPG export — with batch export, PSD and original resolution on Pro — all on your device.</p>
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Cutano</a>
     </div>
   </div>
@@ -356,6 +356,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the iOS subject lift less accurate than Cutano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily — on a clean subject with a plain background, Apple's segmentation is genuinely good, and accuracy isn't the argument. The argument is control: it hands you one mask with no way to refine it, no second model, and nothing to composite it into."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Apple send my photo to a server when I lift a subject?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The subject lift runs on-device, which is the same architectural position Cutano takes. Both keep the image on your phone — the difference between them is workflow depth, not privacy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why would I install an app instead of using what's already there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The moment you need anything beyond \"subject by itself\" — a white background for a listing, text over the cut-out, a shadow so it doesn't look pasted, twenty photos done in one pass, or a PSD a designer can reopen — the built-in lift stops being a tool and becomes a starting point."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Cutano do the thing where I just long-press and copy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and faster in bulk. Import, auto-cutout, then export or share. The long-press flow is optimised for one casual reuse; Cutano is optimised for producing an image you can ship."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Photos app when you want a subject out of a picture in two seconds to paste somewhere. Use a dedicated cutout app when the output has to meet a spec — marketplace, print, or a design file someone else has to open."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Transparent PNG, JPG or PSD: Exporting a Cutout on iPhone</title>
-<meta name="description" content="Export a cutout as a transparent PNG or JPG, or a layered PSD at original resolution up to 8192px on Pro. Here is which format fits web, print, or a designer's file.">
+<meta name="description" content="Export a cutout as transparent PNG, JPG or layered PSD up to 8192px on Pro — which format keeps alpha, which fits web or print, and how to fix edge fringing.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/export-formats.html">
@@ -146,7 +146,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#why-lost">Why it disappears</a>
       <a href="#png">PNG &amp; JPG</a>
@@ -163,7 +163,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap hero-in">
     <span class="eyebrow">Export formats &amp; resolution</span>
     <h1>You cut the subject out in seconds. <span class="grad-text">The export decides whether it counts.</span></h1>
-    <p class="lead">Transparent background PNG, flat JPG, or — on Pro — a layered PSD at your photo's original resolution up to 8192px. Three different files, three different jobs. Here's how to pick the one your destination actually accepts, and how to check that the transparency survived.</p>
+    <p class="lead">Transparent background PNG, flat JPG, or — on Pro — a layered PSD at your photo's original resolution up to 8192px. Three different files, three different jobs. Here's how to pick the right file after you remove the background, and how to check that the transparency survived.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#which">Which format for my job? ↓</a>
@@ -174,7 +174,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -445,6 +445,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a PNG really keep the background transparent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when the file is written with an alpha channel — PNG is designed to store one per pixel, which is why it's the default answer for cut-outs. If yours looks solid, the transparency was lost somewhere after the cut: a converter, a chat app, or a form that re-saved it. Test by placing the image over a dark background; if the colour shows through your subject's outline, the channel is intact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open the layered PSD I exported in Photoshop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PSD is Photoshop's own document format, and the whole reason to pick it over PNG is that you get a stack instead of one merged image — the subject and the text each stay on their own layer, in the order you set. Layer names and how particular layer types land in a desktop app can vary, so open one file early in a project rather than after the tenth revision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the biggest file I can export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Pro, your photo's own resolution, capped at 8192px; the free tier exports at a reduced resolution. That's a ceiling rather than a target: a 3000px-wide shot exports at 3000px, not stretched. The cap is what matters for the cases where the source is large — print at size, tight crops after the fact, and images a shopper can zoom into."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my JPG have a white box around the subject?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because JPEG simply has no place to store transparency. Whatever was behind the cut-out has to be filled in at export, and many pipelines default that fill to white. It isn't damage — it's the format doing the only thing it can. Choose a transparent format when the backdrop needs to stay absent, or pick your fill colour on purpose when it needs to be there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I lose quality if I export without a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in resolution: the free tier exports at a reduced size, while Pro unlocks original-resolution export up to 8192px and layered PSD. Plain cutout exports carry no watermark on any tier — the difference is resolution and formats, not a mark on the image. (Some AI-generated or composed features, like product showcase images, do add a watermark until you're on Pro.) PNG and JPG are available on every tier. Everything else about your plan is shown in the app, so check there before assuming what a given tier does or doesn't include."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

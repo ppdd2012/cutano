@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>White-Background Product Photos from an iPhone</title>
-<meta name="description" content="Turn a phone snapshot into a listing image: pure-white backgrounds, square canvas presets, edge-refined cutouts and original-resolution export up to 8192px on Pro.">
+<meta name="description" content="Turn a phone snapshot into a white-background listing image: pure-white backgrounds, square canvas presets, edge-refined cutouts and 8192px export on Pro.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/product-photos.html">
@@ -142,7 +142,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#two-jobs">Two jobs</a>
       <a href="#white">True white</a>
@@ -159,8 +159,8 @@ footer .flinks a:hover{color:var(--orange)}
 <header class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">Marketplace product photos</span>
-    <h1>Shoot it on your phone. <span class="grad-text">Ship it as a listing image.</span></h1>
-    <p class="lead">Photographing the product is the easy half. What the listing still wants is a clean isolated subject on a plain background, square, evenly margined and sharp enough to zoom into — and your camera app doesn't produce any of that. Here's the whole path from a snapshot on the kitchen table to an upload you won't be asked to replace.</p>
+    <h1>White-background product photos: shoot on your phone, <span class="grad-text">ship as a listing image.</span></h1>
+    <p class="lead">Photographing the product is the easy half. What the listing still wants is a clean subject cut out of the photo and placed on plain white, square, evenly margined and sharp enough to zoom into — and your camera app doesn't produce any of that. Here's the whole path from a snapshot on the kitchen table to an upload you won't be asked to replace.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#two-jobs">Start with the two jobs ↓</a>
@@ -171,7 +171,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -462,6 +462,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I honestly get listing-compliant photos from a phone camera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most small products, yes — the bottleneck was never the camera. A modern iPhone gives you more than enough detail for a listing image and the zoom view. What a phone can't give you by itself is a controlled backdrop and a square canvas, and that's the part the cutout workflow supplies. Where a phone genuinely struggles is very small reflective jewellery and large awkward items you can't get distance from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get the background truly white instead of grey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stop trying to photograph white and start filling it in. Cut the subject out, then set the canvas background to white yourself, so every pixel behind the product is the same value all the way to the corners. If a corner still looks grey, there's a gradient in the photo you kept — re-crop or re-matte and check for a halo around the edge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should I actually make the image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The durable answers are shape and margin: work on a square canvas, keep the product centred, leave an even band of white around it. The numeric part — minimum edge length, file-size ceiling — is exactly what platforms change, so read it from your own seller dashboard the day you upload rather than from a blog post of any age. Export at original resolution on Pro and you can always downscale to whatever number they're asking for this quarter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I have hundreds of products. Can any of this be done in bulk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and that's the only realistic way to do a catalogue yourself. Run matting across a whole album in one pass, then retry just the items that came back badly instead of starting over. Two things still need human eyes per SKU: whether the edge is clean, and whether the product is placed squarely with even margins. Everything before and after that is batch work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a lightbox or a studio setup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for the background — that's the whole point of isolating the subject, since the surface behind it never appears in the finished image. What still matters is even, soft light so the product has no harsh hotspots and no dark side, plus a fixed distance so a batch looks consistent. A window and a sheet of card is enough to start. A lightbox earns its keep on small glossy items, where controlling reflections is the actual difficulty."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

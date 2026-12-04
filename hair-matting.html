@@ -146,7 +146,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#why-hair">Why hair is hard</a>
       <a href="#failures">Failure modes</a>
@@ -163,7 +163,7 @@ footer .flinks a:hover{color:var(--orange)}
   <div class="wrap hero-in">
     <span class="eyebrow">Hair &amp; fine-strand cutout</span>
     <h1>Fine hair is where <span class="grad-text">every cutout tool is actually tested.</span></h1>
-    <p class="lead">A solid silhouette looks finished no matter how it was made. Loose strands give the game away instantly. Here's why hair defeats background removal, and which controls bring the detail back — all computed on your iPhone, with nothing uploaded.</p>
+    <p class="lead">A solid silhouette looks finished no matter how it was made. Loose strands give the game away instantly. Here's why hair defeats background removal when you try to cut someone out of a photo, and which controls bring the detail back — all computed on your iPhone, with nothing uploaded.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#why-hair">Read the explanation ↓</a>
@@ -174,7 +174,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -407,6 +407,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does background removal keep cutting off my hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the model has to make a yes-or-no call on pixels that aren't really either. A flyaway edge is a blend of hair and background, so when it's forced to choose, the \"safe\" answer is often to delete the ambiguous pixels — which removes the strands along with them. The remedies are the ones that stop treating the edge as binary: feathering to soften a chopped outline, the restore brush to bring back specific lost wisps, and re-matting with a different model that draws that boundary more generously."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I fix the white or grey halo around hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A halo is the opposite failure — the model kept the blended edge pixels, and they still carry the colour of the old background. Pull the edge inward with contraction to eat those contaminated pixels, then add a little feather so the reclaimed boundary doesn't turn harsh. If the tint is strong, re-matte with another model before refining; a cleaner first mask is far easier to finish than a heavy manual cleanup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is hair cutout accurate on curly or afro-textured hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tight curls and coily textures are the most demanding case, because there are far more strand-and-gap transitions packed into the outline. What decides whether they survive is partial-alpha edges plus model choice, which is exactly why Cutano exposes contraction and feathering, lets you re-matte with another model, and keeps a restore brush for whatever any single pass misses. The honest version: no matting model gets a dense textured edge perfect every time, so the value is in the controls that let you recover the detail rather than a promise that it will never need touching up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a busy background really make hair matting worse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The model finds the edge by spotting where the subject stops and the backdrop starts, and a cluttered or high-contrast background gives it lots of false edges near the head to choose between. Low contrast between hair and backdrop is even harder — dark hair on a dark wall, or blonde on white, are the two worst cases. A plain area with some tonal separation behind the subject does more for the result than any setting you can change afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a newer iPhone to get good hair detail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app tiers its work to your device and has a graceful timeout fallback, so older iPhones stay responsive rather than freezing on a heavy pass. Newer hardware generally has more headroom for the higher quality tiers, but the edge controls — contraction, feathering, model switching and the brushes — are the same regardless of phone, and everything runs on-device, so nothing depends on connection speed."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>

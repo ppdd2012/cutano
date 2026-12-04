@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Offline Background Removal on iPhone — No Upload</title>
-<meta name="description" content="Segmentation, models, layers, batch and full-resolution export on Pro all run with no connection at all, because the AI ships inside the app. Images never leave your iPhone.">
+<meta name="description" content="Fully offline background removal on iPhone — matting, models, layers, batch and 8192px export run with no connection. Images never leave your device.">
 <meta name="author" content="Cutano">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="canonical" href="https://ppdd2012.github.io/cutano/offline-editing.html">
@@ -142,7 +142,7 @@ footer .flinks a:hover{color:var(--orange)}
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano icon"><span>Cutano</span></a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone"><span>Cutano</span></a>
     <div class="nav-links">
       <a href="#evidence">The two claims</a>
       <a href="#what-works">With the radio off</a>
@@ -159,8 +159,8 @@ footer .flinks a:hover{color:var(--orange)}
 <header class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">Offline background removal</span>
-    <h1>You can finish the whole job with the radio off. <span class="grad-text">Nothing uploads, because nothing can.</span></h1>
-    <p class="lead">On a plane, in a secure office, with no connection — every feature works exactly the same. Not because there is an offline mode, but because the AI models run directly on your iPhone. No cloud. No uploads. No accounts.</p>
+    <h1>Offline background removal: finish the job with the radio off — <span class="grad-text">nothing uploads, because nothing can.</span></h1>
+    <p class="lead">On a plane, in a secure office, with no connection — you can still cut a subject out and remove its background, and every feature works exactly the same. Not because there is an offline mode, but because the AI models run directly on your iPhone. No cloud. No uploads. No accounts.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://apps.apple.com/app/id6797933216" target="_blank" rel="noopener">Download Free</a>
       <a class="btn btn-ghost" href="#what-works">See what still runs ↓</a>
@@ -171,7 +171,7 @@ footer .flinks a:hover{color:var(--orange)}
 <section id="about-cutano" style="padding:0 0 24px">
   <div class="wrap">
     <div class="about" data-reveal>
-      <img src="icon.svg" alt="Cutano app icon">
+      <img src="icon.svg" alt="Cutano app icon — on-device AI cutout for iPhone">
       <div>
         <h3>About <span>Cutano — AI Cutout</span></h3>
         <p>Cutano is an on-device AI background-removal app for iPhone and iPad. The segmentation model runs locally through Core ML, so photos are never uploaded and the app works with no connection at all. One workflow covers cut-out, edge refinement, stroke outlines, AI shadow and reflection, platform-size canvases and export to transparent PNG, JPG or layered PSD. Free to download; original-resolution export up to 8192px, batch processing and the HD model come with Pro.</p>
@@ -385,7 +385,7 @@ footer .flinks a:hover{color:var(--orange)}
       <details data-reveal><summary>Do I need an account before it will let me work offline?</summary><div class="a">No. There's no sign-up in the app, which is also why there's no sign-in step to fail when you have no connection. Tools that "work offline" usually mean they cache a session you established online first; there is no session here to establish.</div></details>
       <details data-reveal><summary>What happens to the features when there's no internet?</summary><div class="a">Nothing, and that's the whole design. The features don't degrade, grey out, or queue for later because none of them were waiting on a server. Connection state isn't an input to the pipeline.</div></details>
       <details data-reveal><summary>Can you see the photos I edit?</summary><div class="a">The app has no upload path for images anywhere in it, so nothing you edit arrives on our side — we don't hold a copy and there's no queue that sends one when you reconnect. What we can't speak to is your own device: your library lives under your iOS settings and your backups, which are Apple's territory. That's the honest boundary of the claim.</div></details>
-      <details data-reveal><summary>Does offline editing mean worse results?</summary><div class="a">No. Quality is set by which matting model you use, not by your connection, and all of them run locally. What does affect the ceiling is your plan — advanced models, layer compositing and AI shadows unlock through subscription — and on a slower iPhone, how long a pass takes. None of those are network questions.</div></details>
+      <details data-reveal><summary>Does offline editing mean worse results?</summary><div class="a">No. Quality is set by which matting model you use, not by your connection, and all of them run locally. What does affect the ceiling is your plan — but only at export time, where Pro unlocks original resolution, layered PSD and batch export — and on a slower iPhone, how long a pass takes. None of those are network questions.</div></details>
     </div>
   </div>
 </section>
@@ -457,6 +457,54 @@ footer .flinks a:hover{color:var(--orange)}
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I actually use it on a plane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Airplane mode, seat 23A, no Wi-Fi offered at 38,000 feet: segmentation, model switching, edge sliders, brushes, layers, text, shadow, batch and full-resolution export (Pro) all run on the device. The only things you can't do mid-flight are things Apple does for you — downloading the app or completing a purchase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account before it will let me work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There's no sign-up in the app, which is also why there's no sign-in step to fail when you have no connection. Tools that \"work offline\" usually mean they cache a session you established online first; there is no session here to establish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the features when there's no internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing, and that's the whole design. The features don't degrade, grey out, or queue for later because none of them were waiting on a server. Connection state isn't an input to the pipeline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you see the photos I edit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app has no upload path for images anywhere in it, so nothing you edit arrives on our side — we don't hold a copy and there's no queue that sends one when you reconnect. What we can't speak to is your own device: your library lives under your iOS settings and your backups, which are Apple's territory. That's the honest boundary of the claim."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does offline editing mean worse results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Quality is set by which matting model you use, not by your connection, and all of them run locally. What does affect the ceiling is your plan — but only at export time, where Pro unlocks original resolution, layered PSD and batch export — and on a slower iPhone, how long a pass takes. None of those are network questions."
+      }
+    }
+  ]
+}
 </script>
 </body>
 </html>
